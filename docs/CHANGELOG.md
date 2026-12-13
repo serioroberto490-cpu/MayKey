@@ -2,6 +2,8 @@
 
 ## 0.2.0
 
+- Colori a contrasto e pallini per i tasti della scala, costume vichingo e collana «inclusività».
+
 - Seconda ottava da Q a I, gradi del tastierino adattati al tipo di accordo e versione portatile Windows.
 
 - Selettore di modalità in evidenza, tastiera estesa in base alla larghezza della finestra e nona su `Num 9`.

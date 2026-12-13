@@ -1,6 +1,9 @@
 # MayKey · 0.2.0
 
-Sorgenti **0.2.0** · Ultimo installer compilato **0.1.0**.
+Sorgenti, installer e portatile Windows x64 **0.2.0**.
+
+Per la prova immediata apri `dist/MayKey-Portable-0.2.0.exe`.
+Per aggiornare l'app nel menu Start usa `dist/MayKey-Setup-0.2.0.exe`.
 
 Sul PC di sviluppo apri `Avvia-MayKey.cmd` per provare le modifiche locali.
 

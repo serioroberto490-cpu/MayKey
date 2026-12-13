@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "instrument": "Salamander Grand Piano V3 \u2014 limited prototype sampler",
+  "source_repository": "https://github.com/sfzinstruments/SalamanderGrandPiano",
+  "source_commit": "3382bf9496bba2486f5ab0de55a264d1dfc38404",
+  "license": "CC BY 3.0",
+  "attribution": "../ATTRIBUTION.md",
+  "sample_rate": 48000,
+  "channels": 2,
+  "min_midi": 36,
+  "max_midi": 96,
+  "layers": [
+    8,
+    11
+  ],
+  "max_transposition_semitones": 1,
+  "samples": [
+    {
+      "anchor_midi": 36,
+      "layer": 8,
+      "file": "n36_v8.flac",
+      "tune_cents": -9,
+      "upstream_attack_offset_frames": 761,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/C2v8.flac",
+      "source_git_sha1": "377ae98aa10f4e1698b1a0492c24a5817a9293ec"
+    },
+    {
+      "anchor_midi": 36,
+      "layer": 11,
+      "file": "n36_v11.flac",
+      "tune_cents": -9,
+      "upstream_attack_offset_frames": 813,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/C2v11.flac",
+      "source_git_sha1": "c675c5e2206b280fda3cbc590ab2847665d43bed"
+    },
+    {
+      "anchor_midi": 39,
+      "layer": 8,
+      "file": "n39_v8.flac",
+      "tune_cents": -11,
+      "upstream_attack_offset_frames": 670,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/D#2v8.flac",
+      "source_git_sha1": "378ef8fc0820f605b5645e4fd573bbde11350665"
+    },
+    {
+      "anchor_midi": 39,
+      "layer": 11,
+      "file": "n39_v11.flac",
+      "tune_cents": -11,
+      "upstream_attack_offset_frames": 665,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/D#2v11.flac",
+      "source_git_sha1": "49301f4d41a97cfd20f53350738cf043cedb6321"
+    },
+    {
+      "anchor_midi": 42,
+      "layer": 8,
+      "file": "n42_v8.flac",
+      "tune_cents": -7,
+      "upstream_attack_offset_frames": 618,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/F#2v8.flac",
+      "source_git_sha1": "ffb5fdab4db9271b211c36fa2c2da6567d2ac86a"
+    },
+    {
+      "anchor_midi": 42,
+      "layer": 11,
+      "file": "n42_v11.flac",
+      "tune_cents": -7,
+      "upstream_attack_offset_frames": 712,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/F#2v11.flac",
+      "source_git_sha1": "b0d0da20e1ea2cb1490b1fd320fdca44aa50f2d1"
+    },
+    {
+      "anchor_midi": 45,
+      "layer": 8,
+      "file": "n45_v8.flac",
+      "tune_cents": -4,
+      "upstream_attack_offset_frames": 757,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/A2v8.flac",
+      "source_git_sha1": "d3859c5c2c2d54ffe7c50989bd38c39a4e0c2f05"
+    },
+    {
+      "anchor_midi": 45,
+      "layer": 11,
+      "file": "n45_v11.flac",
+      "tune_cents": -4,
+      "upstream_attack_offset_frames": 784,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/A2v11.flac",
+      "source_git_sha1": "762733d08ea85d2bfdca56a5fdc7ce1764f640df"
+    },
+    {
+      "anchor_midi": 48,
+      "layer": 8,
+      "file": "n48_v8.flac",
+      "tune_cents": 0,
+      "upstream_attack_offset_frames": 796,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/C3v8.flac",
+      "source_git_sha1": "c2d2a2019e13bf292923667a3db1df8a47ea5cfc"
+    },
+    {
+      "anchor_midi": 48,
+      "layer": 11,
+      "file": "n48_v11.flac",
+      "tune_cents": 0,
+      "upstream_attack_offset_frames": 857,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/C3v11.flac",
+      "source_git_sha1": "0a5d7bc258a0b9a69e028bafe7520fb27233c387"
+    },
+    {
+      "anchor_midi": 51,
+      "layer": 8,
+      "file": "n51_v8.flac",
+      "tune_cents": -6,
+      "upstream_attack_offset_frames": 781,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/D#3v8.flac",
+      "source_git_sha1": "39c4deeac4149cb57627669f9aa7ffe2e7cf96dc"
+    },
+    {
+      "anchor_midi": 51,
+      "layer": 11,
+      "file": "n51_v11.flac",
+      "tune_cents": -6,
+      "upstream_attack_offset_frames": 733,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/D#3v11.flac",
+      "source_git_sha1": "a48b2246bcf2c933b59f5ef06cce3a0f8fe442be"
+    },
+    {
+      "anchor_midi": 54,
+      "layer": 8,
+      "file": "n54_v8.flac",
+      "tune_cents": -3,
+      "upstream_attack_offset_frames": 814,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/F#3v8.flac",
+      "source_git_sha1": "8b928e0affb6f03174588e8d1bce28b8d538f127"
+    },
+    {
+      "anchor_midi": 54,
+      "layer": 11,
+      "file": "n54_v11.flac",
+      "tune_cents": -3,
+      "upstream_attack_offset_frames": 748,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/F#3v11.flac",
+      "source_git_sha1": "54a6073b32757ce431cad41341154cc8fd1577e6"
+    },
+    {
+      "anchor_midi": 57,
+      "layer": 8,
+      "file": "n57_v8.flac",
+      "tune_cents": -3,
+      "upstream_attack_offset_frames": 705,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/A3v8.flac",
+      "source_git_sha1": "b4620f98c824e392d397866958d2e0b95db3f7ee"
+    },
+    {
+      "anchor_midi": 57,
+      "layer": 11,
+      "file": "n57_v11.flac",
+      "tune_cents": -3,
+      "upstream_attack_offset_frames": 696,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/A3v11.flac",
+      "source_git_sha1": "f8c4d3ff474498d04a1aad8bc76e2174169153b7"
+    },
+    {
+      "anchor_midi": 60,
+      "layer": 8,
+      "file": "n60_v8.flac",
+      "tune_cents": -6,
+      "upstream_attack_offset_frames": 723,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/C4v8.flac",
+      "source_git_sha1": "5d1c81dd7ee1d21cbec2fa1f2f605c098cf19679"
+    },
+    {
+      "anchor_midi": 60,
+      "layer": 11,
+      "file": "n60_v11.flac",
+      "tune_cents": -6,
+      "upstream_attack_offset_frames": 671,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/C4v11.flac",
+      "source_git_sha1": "f1a2af385ef5112d213c77a9c55c23591f78987e"
+    },
+    {
+      "anchor_midi": 63,
+      "layer": 8,
+      "file": "n63_v8.flac",
+      "tune_cents": -3,
+      "upstream_attack_offset_frames": 687,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/D#4v8.flac",
+      "source_git_sha1": "d29ac26013b03f46ec0c787c05e494437cdd0213"
+    },
+    {
+      "anchor_midi": 63,
+      "layer": 11,
+      "file": "n63_v11.flac",
+      "tune_cents": -3,
+      "upstream_attack_offset_frames": 702,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/D#4v11.flac",
+      "source_git_sha1": "668635338a79eb3294be52241d1caa34da2234db"
+    },
+    {
+      "anchor_midi": 66,
+      "layer": 8,
+      "file": "n66_v8.flac",
+      "tune_cents": 0,
+      "upstream_attack_offset_frames": 725,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/F#4v8.flac",
+      "source_git_sha1": "191f7ee347d4513c8c7f0f41222239cfdbf7f497"
+    },
+    {
+      "anchor_midi": 66,
+      "layer": 11,
+      "file": "n66_v11.flac",
+      "tune_cents": 0,
+      "upstream_attack_offset_frames": 619,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/F#4v11.flac",
+      "source_git_sha1": "948521a7594300d91f2b9a4ca08f638d5dccdf7f"
+    },
+    {
+      "anchor_midi": 69,
+      "layer": 8,
+      "file": "n69_v8.flac",
+      "tune_cents": -4,
+      "upstream_attack_offset_frames": 612,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/A4v8.flac",
+      "source_git_sha1": "f2d55a0077eca5782b8a70ae42bbe3230dc2cc26"
+    },
+    {
+      "anchor_midi": 69,
+      "layer": 11,
+      "file": "n69_v11.flac",
+      "tune_cents": -4,
+      "upstream_attack_offset_frames": 627,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/A4v11.flac",
+      "source_git_sha1": "9b3fc4b4cecc1be0a37da49ae9ed82cc6255706e"
+    },
+    {
+      "anchor_midi": 72,
+      "layer": 8,
+      "file": "n72_v8.flac",
+      "tune_cents": -8,
+      "upstream_attack_offset_frames": 498,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/C5v8.flac",
+      "source_git_sha1": "8f2a4baab012730693c1b173ce463056c22e42d0"
+    },
+    {
+      "anchor_midi": 72,
+      "layer": 11,
+      "file": "n72_v11.flac",
+      "tune_cents": -8,
+      "upstream_attack_offset_frames": 815,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/C5v11.flac",
+      "source_git_sha1": "da8c7d4813749f0e338e9643dffb809a88e2bb5e"
+    },
+    {
+      "anchor_midi": 75,
+      "layer": 8,
+      "file": "n75_v8.flac",
+      "tune_cents": -8,
+      "upstream_attack_offset_frames": 754,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/D#5v8.flac",
+      "source_git_sha1": "2669ad6e47a5d17882db0960d2a05f162b2f0b1a"
+    },
+    {
+      "anchor_midi": 75,
+      "layer": 11,
+      "file": "n75_v11.flac",
+      "tune_cents": -8,
+      "upstream_attack_offset_frames": 729,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/D#5v11.flac",
+      "source_git_sha1": "e7293abe37ef8d272867709122bde95f057cce88"
+    },
+    {
+      "anchor_midi": 78,
+      "layer": 8,
+      "file": "n78_v8.flac",
+      "tune_cents": -5,
+      "upstream_attack_offset_frames": 712,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/F#5v8.flac",
+      "source_git_sha1": "1128d4579bb3a2d48ae1e53104377fd05d566463"
+    },
+    {
+      "anchor_midi": 78,
+      "layer": 11,
+      "file": "n78_v11.flac",
+      "tune_cents": -5,
+      "upstream_attack_offset_frames": 754,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/F#5v11.flac",
+      "source_git_sha1": "f88e9b4a4cec486716bfbf14e0a59ad8ba1d7b5e"
+    },
+    {
+      "anchor_midi": 81,
+      "layer": 8,
+      "file": "n81_v8.flac",
+      "tune_cents": -7,
+      "upstream_attack_offset_frames": 532,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/A5v8.flac",
+      "source_git_sha1": "06c2ab95dda24dfd66c6a29b2add45dca098163d"
+    },
+    {
+      "anchor_midi": 81,
+      "layer": 11,
+      "file": "n81_v11.flac",
+      "tune_cents": -7,
+      "upstream_attack_offset_frames": 422,
+      "duration_seconds": 8.0,
+      "source_file": "source/Samples/A5v11.flac",
+      "source_git_sha1": "b1d655651e6bc7dd7bfdca4204d4e3931caec1b8"
+    },
+    {
+      "anchor_midi": 84,
+      "layer": 8,
+      "file": "n84_v8.flac",
+      "tune_cents": -8,
+      "upstream_attack_offset_frames": 780,
+      "duration_seconds": 6.230813,
+      "source_file": "source/Samples/C6v8.flac",
+      "source_git_sha1": "4728c69c56c82a98e54cf93a289afd282705317d"
+    },
+    {
+      "anchor_midi": 84,
+      "layer": 11,
+      "file": "n84_v11.flac",
+      "tune_cents": -8,
+      "upstream_attack_offset_frames": 644,
+      "duration_seconds": 6.254417,
+      "source_file": "source/Samples/C6v11.flac",
+      "source_git_sha1": "10c8f79e8b73962cc0edf234b1d20aae3a84a82a"
+    },
+    {
+      "anchor_midi": 87,
+      "layer": 8,
+      "file": "n87_v8.flac",
+      "tune_cents": -12,
+      "upstream_attack_offset_frames": 672,
+      "duration_seconds": 6.699458,
+      "source_file": "source/Samples/D#6v8.flac",
+      "source_git_sha1": "5eec895354095719acfa86d88f08488f3939b058"
+    },
+    {
+      "anchor_midi": 87,
+      "layer": 11,
+      "file": "n87_v11.flac",
+      "tune_cents": -12,
+      "upstream_attack_offset_frames": 591,
+      "duration_seconds": 6.900896,
+      "source_file": "source/Samples/D#6v11.flac",
+      "source_git_sha1": "726b48e4f40d440a198ca932539bc31214c9b8fb"
+    },
+    {
+      "anchor_midi": 90,
+      "layer": 8,
+      "file": "n90_v8.flac",
+      "tune_cents": -13,
+      "upstream_attack_offset_frames": 669,
+      "duration_seconds": 5.853833,
+      "source_file": "source/Samples/F#6v8.flac",
+      "source_git_sha1": "ebf05faa5b7991a848b11e53fc6cebc66e26f1c2"
+    },
+    {
+      "anchor_midi": 90,
+      "layer": 11,
+      "file": "n90_v11.flac",
+      "tune_cents": -13,
+      "upstream_attack_offset_frames": 567,
+      "duration_seconds": 5.983583,
+      "source_file": "source/Samples/F#6v11.flac",
+      "source_git_sha1": "cbd557d3683feab38a238ad970f021958539d99d"
+    },
+    {
+      "anchor_midi": 93,
+      "layer": 8,
+      "file": "n93_v8.flac",
+      "tune_cents": -12,
+      "upstream_attack_offset_frames": 632,
+      "duration_seconds": 6.810042,
+      "source_file": "source/Samples/A6v8.flac",
+      "source_git_sha1": "54c51c1bb786f7d5714d83d912f20727d9906b4c"
+    },
+    {
+      "anchor_midi": 93,
+      "layer": 11,
+      "file": "n93_v11.flac",
+      "tune_cents": -12,
+      "upstream_attack_offset_frames": 670,
+      "duration_seconds": 6.559438,
+      "source_file": "source/Samples/A6v11.flac",
+      "source_git_sha1": "e20f3f18623c37673dd67057fe7ebc04a82aee5a"
+    },
+    {
+      "anchor_midi": 96,
+      "layer": 8,
+      "file": "n96_v8.flac",
+      "tune_cents": -17,
+      "upstream_attack_offset_frames": 608,
+      "duration_seconds": 4.083188,
+      "source_file": "source/Samples/C7v8.flac",
+      "source_git_sha1": "65a6c3d80ffc3a40a3dffbf183972a10e316018e"
+    },
+    {
+      "anchor_midi": 96,
+      "layer": 11,
+      "file": "n96_v11.flac",
+      "tune_cents": -17,
+      "upstream_attack_offset_frames": 616,
+      "duration_seconds": 4.353583,
+      "source_file": "source/Samples/C7v11.flac",
+      "source_git_sha1": "76530cde5c87508dc9c3424acb6e4f84e5a4a99c"
+    }
+  ],
+  "limitations": "Two velocity layers only; no resonance/release/pedal sample engine. Eight-second sample excerpts with no loops. Source piano retuning follows upstream metadata."
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>MayKey</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="renderer.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♫</span> MayKey</div>
+      <span class="status" id="status" role="status">Caricamento del piano…</span>
+    </header>
+
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow">MAYKEY / STUDIO</p>
+        <h1 id="headline">Gradi</h1>
+        <p id="subtitle">Suona la scala con il tastierino.</p>
+      </div>
+      <div class="choir" role="img" aria-label="Otto coristi con spartiti"></div>
+    </section>
+
+    <section class="instrument" aria-label="Pianoforte">
+      <nav class="layouts" aria-label="Modalità di lavoro">
+        <strong class="eyebrow">MODALITÀ</strong>
+        <button data-layout="degrees">01 <b>Gradi</b></button>
+        <button data-layout="piano">02 <b>Pianoforte</b></button>
+        <button data-layout="chords">03 <b>Accordi</b></button>
+        <span><kbd>Tab</kbd> per cambiare</span>
+      </nav>
+      <div class="instrument-head">
+        <div class="readout">
+          <span class="eyebrow" id="root-caption">TONALITÀ</span>
+          <output id="tonic" aria-live="polite">C maggiore</output>
+          <select id="root-picker" aria-label="Tonica" hidden></select>
+        </div>
+        <div class="controls">
+          <div class="mode-picker" role="group" aria-label="Modo">
+            <button type="button" data-mode="major" aria-pressed="true"><kbd>N</kbd> Maggiore</button>
+            <button type="button" data-mode="dorian" aria-pressed="false"><kbd>M</kbd> Dorico</button>
+          </div>
+          <div class="mode-picker" id="qualities" role="group" aria-label="Tipo di accordo" hidden>
+            <button data-quality="major"><kbd>N</kbd> Maggiore</button>
+            <button data-quality="minor"><kbd>M</kbd> Minore</button>
+            <button data-quality="seventh"><kbd>,</kbd> Settima</button>
+          </div>
+          <div class="register" role="group" aria-label="Registro">
+            <button type="button" id="lower" title="Scendi di un’ottava" aria-label="Scendi di un’ottava">↓</button>
+            <output id="octave" aria-live="polite">Ottava 4</output>
+            <button type="button" id="higher" title="Sali di un’ottava" aria-label="Sali di un’ottava">↑</button>
+          </div>
+        </div>
+      </div>
+      <div class="keyboard-frame">
+        <div id="keyboard" class="keyboard" role="group" aria-label="Tasti del pianoforte"></div>
+      </div>
+      <div class="hints" data-hints="degrees" aria-label="Scorciatoie">
+        <p><kbd>A</kbd>–<kbd>G</kbd> Tonica <span><kbd>Shift</kbd> ♯ · <kbd>Ctrl</kbd> ♭</span></p>
+        <p><kbd>Num 1</kbd>–<kbd>9</kbd> Suona</p>
+        <p><kbd>Num +</kbd> / <kbd>−</kbd> <span>+ grado per ♯ / ♭</span></p>
+      </div>
+      <div class="hints" data-hints="piano" hidden>
+        <p>Prima <kbd>Z X C V B N M ,</kbd> · <kbd>S D G H J</kbd></p>
+        <p>Seconda <kbd>Q W E R T Y U I</kbd> · <kbd>2 3 5 6 7</kbd></p>
+      </div>
+      <div class="hints" data-hints="chords" hidden>
+        <p><kbd>A</kbd>–<kbd>G</kbd> Suona <span><kbd>Shift</kbd> ♯ · <kbd>Ctrl</kbd> ♭</span></p>
+        <p><kbd>Num 1–9</kbd> Gradi</p>
+        <output id="chord-display" aria-live="polite">
+          <span><small>TIPO ACCORDO</small><strong id="quality"></strong></span>
+          <b id="symbol"></b>
+        </output>
+      </div>
+    </section>
+    <footer>
+      <span>MayKey <span id="version"></span> · <strong>RS ecosystem</strong></span>
+      <button type="button" id="credits">Crediti audio</button>
+    </footer>
+  </main>
+  <dialog id="credits-dialog" aria-labelledby="credits-title">
+    <p class="eyebrow">IL SUONO DI MAYKEY</p>
+    <h2 id="credits-title">Salamander Grand Piano V3</h2>
+    <p>Registrazioni stereo di uno Yamaha C5 di Alexander Holm. Mappatura sfzinstruments / kinwie. Licenza Creative Commons Attribution 3.0 Unported.</p>
+    <p>MayKey usa estratti del layer 8, ripresi dal banco di RootEar. Le note intermedie sono trasposte da campioni vicini. <span class="credit-url">github.com/sfzinstruments/SalamanderGrandPiano</span> · <span class="credit-url">creativecommons.org/licenses/by/3.0/</span></p>
+    <form method="dialog"><button type="submit">Chiudi</button></form>
+  </dialog>
+</body>
+</html>

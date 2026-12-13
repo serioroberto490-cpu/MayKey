@@ -1,0 +1,49 @@
+{
+  "name": "maykey",
+  "productName": "MayKey",
+  "version": "0.2.0",
+  "description": "Un pianoforte da tastiera con un coro a colori",
+  "author": "RS ecosystem",
+  "private": true,
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/music.test.mjs",
+    "test:desktop": "electron tests/desktop.cjs",
+    "build:win": "electron-builder --win nsis portable --x64 --publish never",
+    "prepare:release": "node tools/prepare-release.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "it.rsecosystem.maykey",
+    "artifactName": "${productName}-Setup-${version}.${ext}",
+    "directories": {
+      "buildResources": "installer",
+      "output": "build/windows"
+    },
+    "files": [
+      "src/**",
+      "assets/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "installer/icon.svg"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": false,
+      "perMachine": false,
+      "createStartMenuShortcut": true,
+      "createDesktopShortcut": false,
+      "installerLanguages": ["it_IT"],
+      "include": "installer/options.nsh"
+    }
+  }
+}

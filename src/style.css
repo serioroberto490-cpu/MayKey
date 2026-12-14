@@ -1,17 +1,20 @@
 :root {
   color-scheme: dark;
-  --page: #14191d;
-  --panel: #20272c;
+  --page: #0b1830;
+  --panel: #172a47;
+  --stage: #244575;
   --text: #fff7ec;
   --muted: #b9c1be;
   --lime: #efb85c;
-  --outline: #3a454c;
+  --outline: #415b80;
   font-family: "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; color: var(--text); background: var(--page); }
+body[data-scene="piano"] { --page: #06222e; --panel: #0c3543; --stage: #106072; --outline: #377282; }
+body[data-scene="chords"] { --page: #17163c; --panel: #282657; --stage: #484489; --outline: #595698; }
 main { margin: auto; padding: 21px clamp(21px, 4vw, 56px) 14px; }
 button { font: inherit; }
 button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; z-index: 4; }
@@ -20,6 +23,8 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; z-index: 4;
   align-items: center;
 }
 .masthead { justify-content: space-between; margin-bottom: 16px; }
+.clown-toggle { display: flex; gap: 8px; align-items: center; margin: 0 auto 0 22px; background: var(--panel); padding: 7px 12px; border: 1px solid var(--outline); border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.clown-toggle input { margin: 0; cursor: pointer; width: 16px; height: 16px; accent-color: #e72e45; }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 850; letter-spacing: -.03em; }
 .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--lime); color: var(--page); }
 .status { color: var(--muted); font-size: 13px; font-weight: 600; }
@@ -34,7 +39,7 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; z-index: 4;
   align-items: stretch;
   overflow: hidden;
   border-radius: 10px;
-  background: #33534f;
+  background: var(--stage);
   color: #fff5dc;
   position: relative;
 }
@@ -48,6 +53,7 @@ h1 span { color: #7d2055; }
 .choir { align-self: end; width: 100%; max-height: 310px; }
 .choir svg { display: block; width: 100%; height: auto; max-height: inherit; overflow: hidden; }
 .choir .costume, .choir[data-scene="degrees"] .short-hair { display: none; }
+.choir:not(.clown) .clown-detail { display: none; }
 .choir[data-scene="degrees"] .degrees,
 .choir[data-scene="piano"] .piano,
 .choir[data-scene="chords"] .chords { display: inline; }
@@ -63,7 +69,7 @@ h1 span { color: #7d2055; }
 .layouts button[aria-pressed=true] { border-color: var(--lime); background: var(--lime); color: var(--page); }
 .layouts button:hover:not([aria-pressed=true]) { background: #46595f; }
 .layouts span { margin-left: auto; font-size: 12px; color: var(--muted); }
-#root-picker { background: #14191d; font-size: 22px; border: 1px solid var(--outline); border-radius: 5px; min-width: 90px; }
+#piano-range { font-size: 18px; font-weight: 650; }
 #chord-display { margin-left: auto; display: flex; align-items: center; gap: 14px; color: var(--lime); }
 #chord-display span { display: grid; text-align: right; gap: 2px; }
 #chord-display small { font-size: 10px; letter-spacing: .14em; }
@@ -109,14 +115,14 @@ kbd { font: inherit; font-size: .86em; font-weight: 750; padding: 2px 5px; backg
 .key.white.tonic { background: #f5d399; box-shadow: inset 0 -6px #c79d62; }
 .key.black.tonic { background: #87591c; }
 .keyboard[data-scene="degrees"] .key.in-scale:not(.key-down) {
-  background: #bdd9ff;
+  background: linear-gradient(#bdd9ffbf, #bdd9ffbf), #fff8ed;
   color: #112840;
   box-shadow: inset 0 -6px #739bca;
 }
 .keyboard[data-scene="degrees"] .key.black.in-scale:not(.key-down) {
-  background: #265cad;
+  background: linear-gradient(#265cadbf, #265cadbf), #202528;
   color: white;
-  box-shadow: inset 0 -5px #163a77, inset 0 0 0 2px #70b6ff, 0 3px 4px #120c24a0;
+  box-shadow: inset 0 -5px #163a77, inset 0 0 0 2px #70b6ffbf, 0 3px 4px #120c24a0;
 }
 .keyboard[data-scene="degrees"] .key.in-scale.tonic:not(.key-down) {
   background: #ffc465;
@@ -149,6 +155,7 @@ kbd { font: inherit; font-size: .86em; font-weight: 750; padding: 2px 5px; backg
 .key .pad { background: #35293a15; border-radius: 4px; padding: 1px 4px; }
 .key.black .pad { background: #ffffff24; }
 .key.black.key-down .pad { background: #35293a15; }
+.keyboard .key.pad-down .pad { background: #ffcd72; color: #242135; outline: 1px solid #65410e; }
 .hints { flex-wrap: wrap; column-gap: 22px; row-gap: 7px; padding: 11px 1px 0; color: #eee2f9; font-size: 12px; }
 .hints p { margin: 0; }
 .hints span { color: var(--muted); padding-left: 4px; }

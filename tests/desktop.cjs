@@ -31,6 +31,19 @@ async function checkDesktop() {
   ]`), ['C maggiore', require('../package.json').version, true, true]);
 
   assert.deepEqual(await run(`(() => {
+    const visibleNoses = () => [...document.querySelectorAll('use[href="#nose"]')]
+      .filter(el => getComputedStyle(el).display !== 'none').length;
+    const before = visibleNoses();
+    document.querySelector('#clown').click();
+    return [before, visibleNoses()];
+  })()`), [0, 8]);
+  assert.deepEqual(await run(`(() => {
+    // Observe real buffer starts/stops while forwarding them to Web Audio.
+    const proto = AudioBufferSourceNode.prototype;
+    const running = new Set();
+    const start = proto.start, stop = proto.stop;
+    proto.start = function(...args) { start.apply(this, args); running.add(this); };
+    proto.stop = function(...args) { stop.apply(this, args); running.delete(this); };
     const pad = (type, n) => window.dispatchEvent(new KeyboardEvent(type, {code:'Numpad'+n, key:String(n)}));
     const singing = () => [...document.querySelectorAll('.singing')].map(el => +el.dataset.singer).sort();
     const costume = () => [...document.querySelectorAll('.costume')].find(el => getComputedStyle(el).display !== 'none').classList[1];
@@ -40,19 +53,22 @@ async function checkDesktop() {
     pad('keyup', 2);
     const ninth = [singing(), document.querySelector('.key-down').dataset.midi];
     pad('keyup', 9);
-    for (let n=1; n<=8; n++) pad('keydown', n);
-    const all = singing();
-    for (const n of [2,4,5,7,8]) pad('keyup', n);
-    const held = singing();
+    for (let n=1; n<=9; n++) pad('keydown', n);
+    const all = [singing(), running.size, [...document.querySelectorAll('.key-down')].map(el => +el.dataset.midi)];
+    for (const n of [2,4,5,7,8,9]) pad('keyup', n);
+    const held = [singing(), running.size];
     const switchTo = layout => document.querySelector('[data-layout="'+layout+'"]').click();
     switchTo('piano');
     const manual = [singing(), costume()];
     switchTo('chords');
     const chords = costume();
     switchTo('degrees');
-    return [initial, ninth, all, held, manual, chords, singing()];
-  })()`), [[[], 'degrees'], [[2], '74'], [1,2,3,4,5,6,7,8], [1,3,6], [[], 'piano'], 'chords', []]);
-  const results = await run(`(() => {
+    delete proto.start;
+    delete proto.stop;
+    return [initial, ninth, all, held, manual, chords, singing(), running.size];
+  })()`), [[[], 'degrees'], [[2], '74'], [[1,2,3,4,5,6,7,8],9,[60,62,64,65,67,69,71,72,74]],
+    [[1,3,6],3], [[], 'piano'], 'chords', [], 0]);
+  const results = await run(`(async () => {
     const key = (type, code, char, modifiers = {}) => window.dispatchEvent(
       new KeyboardEvent(type, { code, key: char, cancelable: true, ...modifiers })
     );
@@ -61,8 +77,9 @@ async function checkDesktop() {
     key('keydown', 'Numpad2', '2');
     const major = active();
     key('keyup', 'Numpad2', '2');
-    key('keydown', 'KeyM', 'm');
+    key('keydown', 'KeyN', 'n');
     key('keydown', 'Numpad3', '3');
+    await new Promise(resolve => setTimeout(resolve, 90));
     key('keydown', 'NumpadAdd', '+');
     key('keydown', 'Numpad1', 'End');
     const chord = active();
@@ -76,7 +93,7 @@ async function checkDesktop() {
     const sharp = document.querySelector('#tonic').textContent;
     key('keydown', 'KeyD', 'd', { ctrlKey: true });
     const flat = document.querySelector('#tonic').textContent;
-    key('keydown', 'KeyN', 'n');
+    key('keydown', 'KeyM', 'm');
     key('keydown', 'ArrowUp', 'ArrowUp');
     const changed = [document.querySelector('#tonic').textContent, document.querySelector('#octave').textContent];
     return { major, chord, altered, released, sharp, flat, changed };
@@ -98,9 +115,11 @@ async function checkDesktop() {
       tap(Number(key) ? 'Digit'+key : 'Key'+key.toUpperCase(), key)[0]);
     down('Tab', 'Tab');
     down('ArrowDown', 'ArrowDown');
+    down('KeyN', 'n');
+    down('KeyM', 'm');
     const major = tap('KeyB', 'b');
     const major7 = tap('Numpad7','7');
-    down('KeyM', 'm');
+    down('KeyN', 'n');
     const minor = [tap('KeyA','a'), tap('KeyD','d')];
     const minor7 = tap('Numpad7','7');
     down('KeyA','a');
@@ -120,19 +139,83 @@ async function checkDesktop() {
     return { manual, upper, major, major7, minor, minor7, overMinor, dominant, seventh, released, retained };
   })()`);
   assert.deepEqual(layouts, {
-    manual: Array.from({ length: 13 }, (_, n) => 72 + n),
-    upper: Array.from({ length: 13 }, (_, n) => 84 + n),
+    manual: Array.from({ length: 13 }, (_, n) => 48 + n),
+    upper: Array.from({ length: 13 }, (_, n) => 60 + n),
     major7: [82], minor7: [72], overMinor: [69,72,76,79], dominant: [[68],[74],[78]],
     major: [71,75,78], minor: [[69,72,76],[62,65,69]],
     seventh: [[64,68,71,74], 'E7'], released: [], retained: [69,73,76,79],
   });
+  const gestures = await run(`(() => {
+    const down = (code, key = '') => window.dispatchEvent(new KeyboardEvent('keydown', {code, key}));
+    const up = code => window.dispatchEvent(new KeyboardEvent('keyup', {code}));
+    const active = () => [...document.querySelectorAll('.key-down')].map(button => +button.dataset.midi);
+    const select = layout => document.querySelector('[data-layout="'+layout+'"]').click();
+    const results = [];
+    for (const layout of ['degrees', 'chords']) {
+      select(layout);
+      down('KeyM', 'm');
+      down('KeyE', 'e');
+      up('KeyE');
+      for (const mod of ['NumpadAdd','NumpadSubtract']) {
+        down('Numpad3');
+        down(mod);
+        up(mod);
+        results.push(active());
+        up('Numpad3');
+        down(mod);
+        down('Numpad3');
+        results.push(active());
+        up('Numpad3');
+        up(mod);
+      }
+    }
+    for (const n of [1,3,5]) down('Numpad'+n);
+    results.push(active());
+    up('Numpad3');
+    results.push(active());
+    up('Numpad1');
+    up('Numpad5');
+    down('KeyC','c');
+    up('KeyC');
+    down('Numpad1');
+    down('Numpad3');
+    down('KeyE','e');
+    down('Numpad5');
+    results.push(active(), document.querySelectorAll('.pad-down').length);
+    up('KeyE');
+    results.push(active());
+    for (const n of [1,3,5]) up('Numpad'+n);
+    down('Numpad0');
+    results.push(active());
+    up('Numpad0');
+    results.push(active());
+    down('Comma', ',');
+    down('KeyA','a');
+    up('KeyA');
+    return results;
+  })()`);
+  assert.deepEqual(gestures, [
+    [69],[69],[67],[67], [69],[69],[67],[67],
+    [64,68,71], [64,71], [64,68,71], 3, [64,68,71], [64,68,71], [],
+  ]);
   const reloaded = new Promise(resolve => contents.once('did-finish-load', resolve));
+  const offsets = await run(`['degrees','piano','chords'].map(layout => {
+    document.querySelector('[data-layout="'+layout+'"]').click();
+    const keys = [...document.querySelectorAll('.key')].filter(k => k.querySelector('.key-label').textContent);
+    const center = element => {
+      const {left, right} = element.getBoundingClientRect();
+      return (left + right) / 2;
+    };
+    return (center(keys[0]) + center(keys.at(-1))) / 2 - center(document.querySelector('.keyboard-frame'));
+  })`);
+  assert.ok(offsets.every(offset => Math.abs(offset) < 2), `Scostamenti in pixel: ${offsets}`);
   window.reload();
   await reloaded;
   await waitForPiano();
   assert.deepEqual(await run(`[document.querySelector('#tonic').textContent,
-    document.querySelector('#quality').textContent, document.querySelector('#headline').textContent]`),
-    ['A', 'Settima di dominante', 'Accordi']);
+    document.querySelector('#quality').textContent, document.querySelector('#headline').textContent,
+    document.querySelector('#clown').checked]`),
+    ['A', 'Settima di dominante', 'Accordi', true]);
   if (process.env.MAYKEY_SCREENSHOT) {
     contents.debugger.attach();
     const target = process.env.MAYKEY_SCREENSHOT;

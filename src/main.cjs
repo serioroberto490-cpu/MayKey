@@ -35,7 +35,7 @@ const ready = app.whenReady().then(async () => {
     height: 900,
     minWidth: 720,
     minHeight: 610,
-    backgroundColor: '#14191d',
+    backgroundColor: '#0b1830',
     autoHideMenuBar: true,
     webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false },
   });

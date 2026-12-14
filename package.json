@@ -1,7 +1,7 @@
 {
   "name": "maykey",
   "productName": "MayKey",
-  "version": "0.2.0",
+  "version": "0.3.2",
   "description": "Un pianoforte da tastiera con un coro a colori",
   "author": "RS ecosystem",
   "private": true,

@@ -1,9 +1,9 @@
-# MayKey · 0.2.0
+# MayKey · 0.3.2
 
-Sorgenti, installer e portatile Windows x64 **0.2.0**.
+Sorgenti, installer e portatile Windows x64 **0.3.2**.
 
-Per la prova immediata apri `dist/MayKey-Portable-0.2.0.exe`.
-Per aggiornare l'app nel menu Start usa `dist/MayKey-Setup-0.2.0.exe`.
+Per la prova immediata apri `dist/MayKey-Portable-0.3.2.exe`.
+Per aggiornare l'app nel menu Start usa `dist/MayKey-Setup-0.3.2.exe`.
 
 Sul PC di sviluppo apri `Avvia-MayKey.cmd` per provare le modifiche locali.
 
@@ -15,7 +15,7 @@ Gradi, Pianoforte e Accordi.
 - [Guida rapida](docs/GUIDA.md)
 - [Sviluppo](docs/SVILUPPO.md)
 - [Installer e release](docs/RELEASES.md)
-- [Note della versione 0.2.0](docs/releases/v0.2.0.md)
+- [Note della versione 0.3.2](docs/releases/v0.3.2.md)
 - [Crediti e licenza dei campioni](assets/salamander/ATTRIBUTION.md)
 
 **RS ecosystem**

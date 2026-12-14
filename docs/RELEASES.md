@@ -1,10 +1,10 @@
 # Installer e release Windows
 
-Per provare MayKey senza installazione apri `dist/MayKey-Portable-0.2.0.exe`.
+Per provare MayKey senza installazione apri `dist/MayKey-Portable-0.3.2.exe`.
 
 ## Installare o aggiornare
 
-1. Apri `MayKey-Setup-0.2.0.exe` per installare nella tua utenza Windows.
+1. Apri `MayKey-Setup-0.3.2.exe` per installare nella tua utenza Windows.
 2. Scegli se aggiungere anche l'icona sul desktop. Il collegamento nel menu
    Start viene creato comunque.
 3. Per aggiornare, chiudi MayKey e avvia il nuovo setup sopra l'installazione

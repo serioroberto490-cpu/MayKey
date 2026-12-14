@@ -19,7 +19,17 @@ test('allargando la finestra si espande la tastiera nelle tre modalità', () => 
     const state = { letter: 'G', accidental: 0, mode: 'major', layout, quality: 'major', shift: 0 };
     const small = keyboardNotes(state, 620);
     const large = keyboardNotes(state, 1600);
-    assert.ok(large[0].midi < small[0].midi && large.at(-1).midi > small.at(-1).midi);
+    assert.ok(large.length > small.length && large.at(-1).midi > small.at(-1).midi);
+    if (layout === 'piano') {
+      const mapped = small.filter(note => note.shortcut);
+      assert.equal(mapped[0].shortcut, 'Z');
+      assert.equal(mapped[0].midi, 48);
+      assert.equal(mapped[12].shortcut, 'Q');
+      assert.equal(mapped[24].shortcut, 'I');
+      assert.ok(small[0].midi <= 42 && small.at(-1).midi >= 78);
+    } else {
+      assert.ok(large[0].midi < small[0].midi);
+    }
     assert.ok(small[0].midi <= 67 - 6 && small.at(-1).midi >= 67 + 6);
   }
 });

@@ -32,7 +32,7 @@ export class Piano {
     }
   }
 
-  note(midi) {
+  note(midi, startAt = this.context.currentTime) {
     if (this.context.state !== 'running') {
       this.context.resume().catch(error => console.error(error));
     }
@@ -42,17 +42,21 @@ export class Piano {
     const source = this.context.createBufferSource();
     const gain = this.context.createGain();
     source.buffer = sample.buffer;
-    source.playbackRate.value = 2 ** ((midi - sample.anchor_midi + sample.tune_cents / 100) / 12);
+    const tune = pitch => {
+      source.playbackRate.value = 2 ** ((pitch - sample.anchor_midi + sample.tune_cents / 100) / 12);
+    };
+    tune(midi);
     source.connect(gain).connect(this.output);
     source.onended = () => {
       source.disconnect();
       gain.disconnect();
     };
-    source.start();
-    return () => {
+    source.start(startAt);
+    const release = (fast = false) => {
       const now = this.context.currentTime;
-      gain.gain.setTargetAtTime(0, now, 0.045);
-      source.stop(now + 0.28);
+      gain.gain.setTargetAtTime(0, now, fast ? 0.002 : 0.045);
+      source.stop(now + (fast ? 0.012 : 0.28));
     };
+    return { tune, release };
   }
 }

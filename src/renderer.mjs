@@ -1,4 +1,4 @@
-import { chordNotes, fitRegister, isBlack, keyboardNotes, layouts, letters, pianoKeys,
+import { chordNotes, fitRegister, isBlack, keyboardMargins, keyboardNotes, layouts, letters, pianoKeys,
   pianoStart, qualities, scaleNotes, tonicMidi, tonicName } from './music.mjs';
 import { Piano } from './piano.mjs';
 
@@ -10,11 +10,12 @@ const lower = document.querySelector('#lower');
 const modeButtons = [...document.querySelectorAll('[data-mode]')];
 const voices = new Map();
 const modifiers = new Set();
+const simultaneousMs = 65;
 const keyButtons = new Map();
-const state = { letter: 'C', accidental: 0, mode: 'major', shift: 0, layout: 'degrees', quality: 'major' };
+const state = { letter: 'C', accidental: 0, mode: 'major', shift: 0, pianoShift: 0, layout: 'degrees', quality: 'major', clown: false };
+const clown = document.querySelector('#clown');
 const layoutButtons = [...document.querySelectorAll('[data-layout]')];
 const qualityButtons = [...document.querySelectorAll('[data-quality]')];
-const rootPicker = document.querySelector('#root-picker');
 const choir = document.querySelector('.choir');
 const choirFile = await fetch('/choir.svg');
 const artwork = new DOMParser().parseFromString(await choirFile.text(), 'image/svg+xml');
@@ -25,14 +26,6 @@ const descriptions = {
   piano: ['Due ottave: parti da Z e prosegui da Q.', 'Super Geco sfoggia una cresta punk.'],
   chords: ['Accordi con A–G, gradi con il tastierino.', 'Il mascherato indossa giacca bianca e camicia viola.'],
 };
-for (const letter of letters) {
-  for (const accidental of [0, 1, -1]) {
-    const option = document.createElement('option');
-    option.textContent = tonicName({ letter, accidental });
-    option.value = `${letter}:${accidental}`;
-    rootPicker.append(option);
-  }
-}
 let piano;
 
 try {
@@ -41,6 +34,8 @@ try {
       ['major', 'dorian'].includes(saved.mode) && Number.isInteger(saved.shift) && Math.abs(saved.shift) <= 4) {
     Object.assign(state, { letter: saved.letter, accidental: saved.accidental, mode: saved.mode, shift: saved.shift });
     if (layouts.includes(saved.layout)) state.layout = saved.layout;
+    if (Number.isInteger(saved.pianoShift)) state.pianoShift = saved.pianoShift;
+    state.clown = saved.clown === true;
     if (Object.hasOwn(qualities, saved.quality)) state.quality = saved.quality;
     fitRegister(state);
   }
@@ -49,19 +44,24 @@ try {
 }
 
 function refreshActiveKeys() {
-  const activePads = new Set([...voices.values()].map(({ pad }) => pad === 9 ? 2 : pad));
+  const activePads = new Set([...voices.values()].map(({ pad }) => pad));
   for (const singer of singers) {
-    singer.classList.toggle('singing', activePads.has(Number(singer.dataset.singer)));
+    const number = Number(singer.dataset.singer);
+    singer.classList.toggle('singing', activePads.has(number) || (number === 2 && activePads.has(9)));
   }
   const active = new Set([...voices.values()].flatMap(voice => voice.notes));
   document.querySelector('#symbol').textContent = [...voices.values()].map(v => v.symbol).filter(Boolean).join(' · ');
   for (const [midi, button] of keyButtons) {
     button.classList.toggle('key-down', active.has(midi));
+    button.classList.toggle('pad-down', activePads.has(Number(button.dataset.pad)));
   }
 }
 
 function drawKeyboard() {
-  const notes = keyboardNotes(state, keyboard.clientWidth);
+  const notes = keyboardNotes(state, keyboard.parentElement.clientWidth);
+  const [left, right] = keyboardMargins(notes);
+  keyboard.style.marginLeft = `${left}%`;
+  keyboard.style.marginRight = `${right}%`;
   const whiteCount = notes.filter(note => !isBlack(note.midi)).length;
   const focusedMidi = document.activeElement?.dataset.midi;
   keyButtons.clear();
@@ -123,30 +123,35 @@ function updateSettings() {
     if (selected) document.querySelector('#headline').textContent = button.querySelector('b').textContent;
   }
   const [subtitle, singer] = descriptions[state.layout];
+  document.body.dataset.scene = state.layout;
+  clown.checked = state.clown;
+  choir.classList.toggle('clown', state.clown);
   document.querySelector('#subtitle').textContent = subtitle;
   choir.dataset.scene = state.layout;
   keyboard.dataset.scene = state.layout;
-  choir.setAttribute('aria-label', `Otto coristi con spartiti. ${singer}`);
+  choir.setAttribute('aria-label', `Otto coristi con spartiti. ${singer}${state.clown ? ' Tutti portano un naso rosso da clown.' : ''}`);
   for (const hint of document.querySelectorAll('[data-hints]')) hint.hidden = hint.dataset.hints !== state.layout;
-  document.querySelector('#root-caption').textContent = chords ? 'FONDAMENTALE' : 'TONALITÀ';
+  const register = manual ? 'pianoShift' : 'shift';
+  const octave = manual ? 3 + state.pianoShift : 4 + state.shift;
+  document.querySelector('#root-caption').textContent = manual ? 'OTTAVE' : chords ? 'FONDAMENTALE' : 'TONALITÀ';
   document.querySelector('#tonic').hidden = manual;
-  rootPicker.hidden = !manual;
-  rootPicker.value = `${state.letter}:${state.accidental}`;
+  const range = document.querySelector('#piano-range');
+  range.hidden = !manual;
+  range.textContent = `Z → C${octave}   ·   Q → C${octave + 1}   ·   I → C${octave + 2}`;
   document.querySelector('#tonic').textContent = chords ? tonicName(state) :
     `${tonicName(state)} ${state.mode === 'major' ? 'maggiore' : 'dorico'}`;
   document.querySelector('#qualities').hidden = !chords;
-  modeButtons[0].parentElement.hidden = chords;
+  modeButtons[0].parentElement.hidden = chords || manual;
   document.querySelector('#quality').textContent = qualities[state.quality].name;
   for (const button of qualityButtons) button.setAttribute('aria-pressed', String(button.dataset.quality === state.quality));
-  for (const badge of document.querySelectorAll('[data-mode] kbd')) badge.hidden = manual;
-  document.querySelector('#octave').textContent = `Ottava ${4 + state.shift}`;
+  document.querySelector('#octave').textContent = `Ottava ${octave}`;
   for (const button of modeButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode));
   }
   for (const [button, step] of [[lower, -1], [higher, 1]]) {
-    const next = { ...state, shift: state.shift + step };
+    const next = { ...state, [register]: state[register] + step };
     fitRegister(next);
-    button.disabled = next.shift === state.shift;
+    button.disabled = next[register] === state[register];
   }
   drawKeyboard();
   try {
@@ -156,19 +161,20 @@ function updateSettings() {
   }
 }
 
-function press(id, midi, name, pad) {
+function press(id, midi, name, pad, timing) {
   if (!piano || voices.has(id)) return;
   const chord = state.layout === 'chords' && !pad;
   const notes = chord ? chordNotes(midi, state.quality) : [midi];
-  const releases = notes.map(note => piano.note(note));
-  voices.set(id, { notes, releases, pad, symbol: chord ? name + qualities[state.quality].suffix : '' });
+  const startAt = piano.context.currentTime;
+  const sounds = notes.map(note => piano.note(note, startAt));
+  voices.set(id, { notes, sounds, pad, timing, symbol: chord ? name + qualities[state.quality].suffix : '' });
   refreshActiveKeys();
 }
 
 function release(id) {
   const voice = voices.get(id);
   if (!voice) return;
-  for (const stop of voice.releases) stop();
+  for (const sound of voice.sounds) sound.release();
   voices.delete(id);
   refreshActiveKeys();
 }
@@ -180,7 +186,7 @@ function releaseAll() {
 
 function changeOctave(step) {
   releaseAll();
-  state.shift += step;
+  state[state.layout === 'piano' ? 'pianoShift' : 'shift'] += step;
   updateSettings();
 }
 
@@ -188,6 +194,36 @@ function switchLayout(layout) {
   releaseAll();
   state.layout = layout;
   updateSettings();
+}
+
+function currentAlteration() {
+  return Number(modifiers.has('NumpadAdd')) - Number(modifiers.has('NumpadSubtract'));
+}
+
+// Windows can deliver the number before the modifier or chord letter.
+// Correct only the current gesture, leaving previously held notes alone.
+function alignRecentPads(time, changeRoot = false) {
+  const scale = changeRoot ? scaleNotes(state) : null;
+  for (const voice of voices.values()) {
+    const timing = voice.timing;
+    if (!timing || time - timing.down > simultaneousMs) continue;
+    if (changeRoot) {
+      timing.base = scale[voice.pad - 1].midi;
+    } else {
+      if (timing.alteration) continue;
+      timing.alteration = currentAlteration();
+    }
+    const target = timing.base + timing.alteration;
+    if (voice.notes[0] === target) continue;
+    if (changeRoot) {
+      voice.sounds[0].release(true);
+      voice.sounds[0] = piano.note(target);
+    } else {
+      voice.sounds[0].tune(target);
+    }
+    voice.notes[0] = target;
+  }
+  refreshActiveKeys();
 }
 
 window.addEventListener('keydown', event => {
@@ -205,7 +241,6 @@ window.addEventListener('keydown', event => {
     return;
   }
   if (code === 'ArrowUp' || code === 'ArrowDown') {
-    if (event.target === rootPicker) return;
     event.preventDefault();
     if (!event.repeat) changeOctave(code === 'ArrowUp' ? 1 : -1);
     return;
@@ -220,7 +255,20 @@ window.addEventListener('keydown', event => {
   }
   if (code === 'NumpadAdd' || code === 'NumpadSubtract') {
     event.preventDefault();
+    if (event.repeat || modifiers.has(code)) return;
     modifiers.add(code);
+    alignRecentPads(event.timeStamp);
+    return;
+  }
+  if (state.layout === 'chords' && code === 'Numpad0') {
+    event.preventDefault();
+    if (!event.repeat) {
+      const scale = scaleNotes(state);
+      for (const i of [0, 2, 4]) {
+        const note = scale[i];
+        press(`triad-${i}`, note.midi, note.name, note.pad);
+      }
+    }
     return;
   }
   const pad = /^Numpad([1-9])$/.exec(code);
@@ -228,8 +276,9 @@ window.addEventListener('keydown', event => {
     event.preventDefault();
     if (!event.repeat) {
       const note = scaleNotes(state)[Number(pad[1]) - 1];
-      const alteration = Number(modifiers.has('NumpadAdd')) - Number(modifiers.has('NumpadSubtract'));
-      press(code, note.midi + alteration, note.name, note.pad);
+      const alteration = currentAlteration();
+      press(code, note.midi + alteration, note.name, note.pad,
+        { down: event.timeStamp, base: note.midi, alteration });
     }
     return;
   }
@@ -240,15 +289,18 @@ window.addEventListener('keydown', event => {
     state.letter = key;
     state.accidental = Number(event.shiftKey) - Number(event.ctrlKey);
     updateSettings();
-    if (state.layout === 'chords') press(code, tonicMidi(state), tonicName(state));
+    if (state.layout === 'chords') {
+      alignRecentPads(event.timeStamp, true);
+      press(code, tonicMidi(state), tonicName(state));
+    }
     return;
   } else if (state.layout === 'chords') {
     if (event.repeat || event.ctrlKey || code.startsWith('Numpad') || !['M', 'N', ','].includes(key)) return;
     event.preventDefault();
-    state.quality = key === ',' ? 'seventh' : key === 'M' ? 'minor' : 'major';
+    state.quality = key === ',' ? 'seventh' : key === 'N' ? 'minor' : 'major';
   } else if (!event.ctrlKey && !event.shiftKey && !event.repeat && (key === 'N' || key === 'M')) {
     event.preventDefault();
-    state.mode = key === 'N' ? 'major' : 'dorian';
+    state.mode = key === 'M' ? 'major' : 'dorian';
   } else {
     return;
   }
@@ -257,6 +309,9 @@ window.addEventListener('keydown', event => {
 
 window.addEventListener('keyup', event => {
   modifiers.delete(event.code);
+  if (event.code === 'Numpad0') {
+    for (const i of [0, 2, 4]) release(`triad-${i}`);
+  }
   release(event.code);
 });
 window.addEventListener('blur', releaseAll);
@@ -305,11 +360,9 @@ for (const button of qualityButtons) {
     updateSettings();
   });
 }
-rootPicker.addEventListener('change', () => {
-  const [letter, accidental] = rootPicker.value.split(':');
-  Object.assign(state, { letter, accidental: Number(accidental) });
+clown.addEventListener('change', () => {
+  state.clown = clown.checked;
   updateSettings();
-  rootPicker.blur();
 });
 for (const button of modeButtons) {
   button.addEventListener('click', () => {

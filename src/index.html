@@ -12,6 +12,7 @@
   <main>
     <header class="masthead">
       <div class="brand"><span class="brand-mark" aria-hidden="true">♫</span> MayKey</div>
+      <label class="clown-toggle"><input type="checkbox" id="clown"> Pagliaccifica</label>
       <span class="status" id="status" role="status">Caricamento del piano…</span>
     </header>
 
@@ -36,16 +37,16 @@
         <div class="readout">
           <span class="eyebrow" id="root-caption">TONALITÀ</span>
           <output id="tonic" aria-live="polite">C maggiore</output>
-          <select id="root-picker" aria-label="Tonica" hidden></select>
+          <output id="piano-range" hidden></output>
         </div>
         <div class="controls">
           <div class="mode-picker" role="group" aria-label="Modo">
-            <button type="button" data-mode="major" aria-pressed="true"><kbd>N</kbd> Maggiore</button>
-            <button type="button" data-mode="dorian" aria-pressed="false"><kbd>M</kbd> Dorico</button>
+            <button type="button" data-mode="major" aria-pressed="true"><kbd>M</kbd> Maggiore</button>
+            <button type="button" data-mode="dorian" aria-pressed="false"><kbd>N</kbd> Dorico</button>
           </div>
           <div class="mode-picker" id="qualities" role="group" aria-label="Tipo di accordo" hidden>
-            <button data-quality="major"><kbd>N</kbd> Maggiore</button>
-            <button data-quality="minor"><kbd>M</kbd> Minore</button>
+            <button data-quality="major"><kbd>M</kbd> Maggiore</button>
+            <button data-quality="minor"><kbd>N</kbd> Minore</button>
             <button data-quality="seventh"><kbd>,</kbd> Settima</button>
           </div>
           <div class="register" role="group" aria-label="Registro">
@@ -69,7 +70,7 @@
       </div>
       <div class="hints" data-hints="chords" hidden>
         <p><kbd>A</kbd>–<kbd>G</kbd> Suona <span><kbd>Shift</kbd> ♯ · <kbd>Ctrl</kbd> ♭</span></p>
-        <p><kbd>Num 1–9</kbd> Gradi</p>
+        <p><kbd>Num 1–9</kbd> Gradi · <kbd>0</kbd> Triade</p>
         <output id="chord-display" aria-live="polite">
           <span><small>TIPO ACCORDO</small><strong id="quality"></strong></span>
           <b id="symbol"></b>

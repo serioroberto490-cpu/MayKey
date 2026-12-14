@@ -1,5 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="250" viewBox="0 0 780 250">
   <defs>
+    <g id="nose">
+      <circle r="9" fill="#bd102a" stroke="#86172a" stroke-width="1"/>
+      <circle cy="-1.5" r="7.5" fill="#ff3540"/>
+      <ellipse cx="-3" cy="-4" rx="2.6" ry="1.8" fill="#ffd7bc" transform="rotate(-20)"/>
+    </g>
+    <pattern id="dots" width="36" height="32" patternUnits="userSpaceOnUse">
+      <rect width="36" height="32" fill="#fffdf3"/>
+      <circle cx="6" cy="6" r="5" fill="#f3414e"/>
+      <circle cx="23" cy="10" r="5" fill="#2f71d2"/>
+      <circle cx="10" cy="24" r="5" fill="#fdb620"/>
+      <circle cx="29" cy="26" r="5" fill="#0aa480"/>
+    </pattern>
     <g id="score">
       <path d="M-45-21 0-13 45-21 42 23 0 30-42 23Z" fill="#ede5cf" stroke="#191d23" stroke-width="2"/>
       <path d="M0-12V28M-34-9-8-4M-34-4-8 1M-34 1-8 6M-34 6-8 11M8-4 34-9M8 1 34-4M8 6 34 1M8 11 34 6" fill="none" stroke="#958d7e"/>
@@ -25,12 +37,14 @@
         <use href="#head" color="#9a6653"/>
         <ellipse class="mouth" cy="18"/>
         <use href="#coat" color="#414952"/>
+        <use href="#nose" class="clown-detail" y="4"/>
         <use href="#score" y="100"/>
       </g>
       <g data-singer="4" transform="translate(350 69) rotate(6)">
         <use href="#head" color="#dfb196"/>
         <ellipse class="mouth" cy="18"/>
         <use href="#coat" color="#253539"/>
+        <use href="#nose" class="clown-detail" y="4"/>
         <use href="#score" y="102"/>
       </g>
       <g data-singer="7" transform="translate(625 65) rotate(-3)">
@@ -41,6 +55,7 @@
         <path d="M-14 49 0 55 14 49 14 62 0 57-14 62Z" fill="#243231"/>
         <circle cx="15" cy="-4" r="13" fill="#e1f4ef44" stroke="#ffdb78" stroke-width="3"/>
         <path d="M28-4C48 13 49 64 28 79" fill="none" stroke="#ffdb78" stroke-width="2"/>
+        <use href="#nose" class="clown-detail" y="4"/>
         <use href="#score" y="106"/>
       </g>
       <g data-singer="1" transform="translate(66 113)">
@@ -63,6 +78,7 @@
         <path d="m-31-2 12 13 19-4 17 4 14-13-3 42-16 31-4-8-10 23-19-24-9-25Z" fill="#a33423"/>
         <path d="m-22 26 6 21 9 10m25-29-7 22-10 17" stroke="#e26a3d" stroke-width="3" fill="none"/>
         <ellipse class="mouth" cy="18"/>
+        <use href="#nose" class="clown-detail" y="4"/>
         <use href="#score" transform="translate(0 108) rotate(-6)"/>
       </g>
       <g data-singer="3" transform="translate(255 112)">
@@ -80,18 +96,32 @@
         <path d="M-36-17Q-24-22 0-15 25-18 37-9L30 10Q14 15 4 0L-5-1Q-32 12-35-3Z" fill="#c0822e"/>
         <path d="M-31-12Q-18-15-6-8L-8-4-25 0Q-32-2-31-12ZM7-9Q25-12 31-5L28 5Q15 6 7-5Z" fill="#12171d"/>
         <path d="M-34-16Q-17-20 1-13L26-12" fill="none" stroke="#f8c46b" stroke-width="2"/>
+        <use href="#nose" class="clown-detail" y="6"/>
         <use href="#score" transform="translate(0 104) rotate(3)"/>
       </g>
       <g data-singer="5" transform="translate(445 125) rotate(-5)">
         <path d="M-44 66-40-18Q-34-55 0-54T40-17L47 68Z" fill="#15191e"/>
         <use href="#coat" color="#673c39"/>
+        <g class="clown-detail">
+          <path d="M-68 165-57 71Q-54 57-15 44L0 55 15 44Q54 57 57 71L68 165Z" fill="url(#dots)"/>
+          <path d="M-28 47Q-31 66-15 61-8 77 0 64 10 76 16 61 34 66 28 47L0 43Z" fill="#fffdf3" stroke="#d4bcca" stroke-width="2"/>
+        </g>
         <use href="#head" color="#e0b294"/>
+        <g class="clown-detail">
+          <path d="M-27 0Q-26-30-14-19L0-10 14-19Q26-30 27 0L17 17Q12 34 0 34T-17 17Z" fill="#fff9ed"/>
+          <path d="M-22-6-15-17-9-6M9-6 15-17 22-6" fill="#3774bb"/>
+          <path d="M-20-4h10M10-4h10" stroke="#22232a" stroke-width="3"/>
+          <path d="M-15 16Q0 34 15 16" stroke="#cc2446" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <circle cx="-22" cy="10" r="6" fill="#ff94a0"/>
+          <circle cx="22" cy="10" r="6" fill="#ff94a0"/>
+        </g>
         <ellipse class="mouth" cy="21"/>
         <path d="M-36-5Q-39-45-7-49 33-53 36-9 5-9-8-29L-22-9Z" fill="#15191e"/>
         <g fill="#9c5744">
           <circle cx="-19" cy="5" r="1.8"/><circle cx="-11" cy="4" r="1.7"/><circle cx="-15" cy="10" r="1.6"/>
           <circle cx="19" cy="5" r="1.8"/><circle cx="11" cy="4" r="1.7"/><circle cx="15" cy="10" r="1.6"/>
         </g>
+        <use href="#nose" class="clown-detail" y="4"/>
         <use href="#score" transform="translate(0 95) rotate(9)"/>
       </g>
       <g data-singer="8" transform="translate(717 118) rotate(4)">
@@ -102,6 +132,7 @@
         <path d="M-19 46Q-18 63 0 68 18 63 19 46" fill="none" stroke="#ffd368" stroke-width="3"/>
         <rect x="-39" y="61" width="78" height="18" rx="6" fill="#ffdb78" stroke="#ac7929" stroke-width="1.5"/>
         <text y="74" text-anchor="middle" fill="#412b14" font-family="Segoe UI, sans-serif" font-weight="800" font-size="13">inclusività</text>
+        <use href="#nose" class="clown-detail" y="4"/>
         <use href="#score" transform="translate(0 108) rotate(-7)"/>
       </g>
       <g data-singer="6" transform="translate(535 163)">
@@ -115,6 +146,7 @@
           <circle cx="44" cy="48" r="3"/><circle cx="50" cy="39" r="2.5"/><circle cx="6" cy="75" r="4"/>
           <ellipse class="mouth" cy="11"/>
         </g>
+        <use href="#nose" class="clown-detail" y="-3"/>
         <use href="#score" transform="translate(0 54) rotate(-8) scale(.67)"/>
       </g>
     </g>
